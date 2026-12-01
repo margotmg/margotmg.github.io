@@ -561,7 +561,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* scroll-driven word reveal — faded until the scroll edge passes through */
-.about__text .word {
+[data-scroll-text] .word {
   transition: opacity 0.35s var(--ease);
   opacity: var(--word-opacity, 1);
 }
