@@ -858,6 +858,76 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .gallery__grid { grid-template-columns: 1fr; }
 }
 
+/* ==========================================================================
+   LANGUAGE & TECH — the secondary practice: intro, then four rows
+   ========================================================================== */
+.lang { padding-block: var(--section-y); }
+
+.lang__contain {
+  width: calc(100% - var(--site-margin) * 2);
+  max-width: var(--max);
+  margin-inline: auto;
+}
+
+.lang__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: var(--space-5);
+  border-bottom: var(--rule);
+}
+
+.lang__intro { padding-block: var(--space-8); }
+.lang__lead {
+  max-width: 40ch;
+  font-family: var(--font-serif);
+  font-size: var(--fs-large);
+  line-height: var(--lh-md);
+  letter-spacing: var(--ls-2);
+  text-wrap: pretty;
+}
+
+.lang__list { border-top: var(--rule); }
+.lang__item {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(1rem, 0.5rem + 2vw, 3rem);
+  align-items: baseline;
+  padding-block: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  border-bottom: var(--rule);
+}
+
+.lang__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.12em;
+  color: var(--ink-40);
+}
+
+.lang__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h4);
+  font-weight: 400;
+  line-height: var(--lh-md);
+  letter-spacing: var(--ls-2);
+  text-wrap: pretty;
+}
+
+.lang__text {
+  margin: 0;
+  max-width: 44ch;
+  line-height: var(--lh-lg);
+  color: var(--ink-70);
+  text-wrap: pretty;
+}
+
+@media (max-width: 700px) {
+  .lang__item { grid-template-columns: 2.25rem minmax(0, 1fr); row-gap: 0.5rem; }
+  .lang__text { grid-column: 2; }
+}
+
 /* shared CTA link */
 .link {
   display: inline-flex;
