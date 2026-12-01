@@ -708,13 +708,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   letter-spacing: var(--ls-2);
 }
 
-/* 5 across, bottom-aligned so the mixed ratios stagger along a shared baseline */
+/* 5 across, all photos the same 4:5 frame */
 .selected__list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   column-gap: var(--site-gutter);
   row-gap: var(--space-8);
-  align-items: end;
+  align-items: start;   /* same-shape photos: line them up along the top */
   margin-bottom: var(--space-9);
 }
 
@@ -736,7 +736,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .event-card__visual {
   overflow: hidden;
-  aspect-ratio: var(--ratio, 4/5);
+  aspect-ratio: 4 / 5;   /* every event photo shares one frame; the lightbox shows it uncropped */
   background: var(--warm-grey);
 }
 .event-card__visual img {
@@ -834,13 +834,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .gallery__lead a:hover { border-color: var(--ink); }
 
-/* 3 across, bottom-aligned so mixed ratios stagger — same logic as the home grid */
+/* 4 across, all photos the same 4:5 frame */
 .gallery__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--site-gutter);
   row-gap: var(--space-8);
-  align-items: end;
+  align-items: start;   /* credits hang below; photos stay level */
 }
 
 .gallery__foot {
