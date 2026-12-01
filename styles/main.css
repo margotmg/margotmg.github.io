@@ -860,7 +860,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ==========================================================================
-   LANGUAGE & TECH — same heading as Selected Events, same voice as About
+   LANGUAGE & TECH — same heading as Selected Events, same text as About
    ========================================================================== */
 .lang { padding-block: var(--section-y); }
 
@@ -870,8 +870,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin-inline: auto;
 }
 
-.lang__intro { padding-bottom: var(--space-11); }
-.lang__lead {
+.lang__body {
+  display: grid;
+  gap: var(--space-8);
+}
+/* identical to .about__text */
+.lang__text {
   font-family: var(--font-serif);
   font-size: var(--fs-large);
   font-weight: 400;
@@ -879,48 +883,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   letter-spacing: var(--ls-1);
   text-wrap: pretty;
   text-indent: 4em;
-}
-
-.lang__list { border-top: var(--rule); }
-.lang__item {
-  display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--site-gutter);
-  align-items: baseline;
-  padding-block: clamp(1.25rem, 0.8rem + 1.8vw, 2.25rem);
-  border-bottom: var(--rule);
-}
-
-.lang__num {
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  letter-spacing: 0.1em;
-  color: var(--ink-40);
-}
-
-.lang__title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-h4);
-  font-weight: 400;
-  line-height: var(--lh-md);
-  letter-spacing: var(--ls-2);
-  text-wrap: pretty;
-}
-
-.lang__text {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-h5);
-  line-height: var(--lh-lg);
-  letter-spacing: var(--ls-1);
-  color: var(--ink-70);
-  text-wrap: pretty;
-}
-
-@media (max-width: 700px) {
-  .lang__item { grid-template-columns: 3rem minmax(0, 1fr); row-gap: 0.5rem; }
-  .lang__text { grid-column: 2; }
 }
 
 /* shared CTA link */
