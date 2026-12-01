@@ -3,7 +3,7 @@
 Brand / portfolio site for a double vocation:
 
 - **Events** — planning and production of weddings and gatherings
-- **Language** — research into language technology for people with disabilities, plus writing
+- **Language & Tech** — research into language technology for people with disabilities (secondary)
 
 Static site, no build step. Open `index.html`, or serve it:
 
@@ -15,19 +15,18 @@ Static site, no build step. Open `index.html`, or serve it:
     styles/main.css     design tokens at the top, then section by section
     scripts/main.js     scroll reveal, nav, capabilities sync, word fade, clock
     events.html         full events gallery
-    writing.html        list of all writing
-    writing/            one page per post
     404.html            not-found page
     assets/             served imagery (assets/cv/ holds the CV PDF)
     images/             source originals — kept locally, gitignored, not served
     blog/ cv/ news/ …   redirects from the old site's URLs to the homepage
+    writing.html, writing/  redirects: the articles were removed from the site
+                        (archived outside the repo in ../notesbymm-writing)
 
 ## Page order
 
-    hero        statement + gateway cards [01] Events / [02] Language
+    hero        statement + gateway cards [01] Events / [02] Language & Tech (→ #about)
     #about      portrait right, scroll-driven word fade
     #events     (Selected Events.) — 5-column grid, bottom-aligned
-    #writing    lead-in + posts, each opening its own page in writing/
     #contact    three rows
     footer      one line
 
