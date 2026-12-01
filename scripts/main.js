@@ -42,7 +42,7 @@ const setMenu = (open) => {
 };
 
 // the nav stays pinned at the top (no hide-on-scroll); keep anchor jumps
-// (#about, #writing…) from landing underneath it
+// (#about, #contact…) from landing underneath it
 const setNavOffset = () =>
   document.documentElement.style.setProperty("scroll-padding-top", `${nav.offsetHeight}px`);
 setNavOffset();
@@ -69,7 +69,7 @@ document.addEventListener("keydown", (e) => {
    section (the hero) that is "Home" (#top).                               */
 const menuLinks = [...document.querySelectorAll(".nav__menu-list a")];
 const pageSections = [...document.querySelectorAll("main > section[id]")];
-// which menu link belongs to a section: "#id", or its own page (events.html, writing.html)
+// which menu link belongs to a section: "#id", or its own page (events.html)
 const linkFor = (id) =>
   menuLinks.find((a) => {
     const href = a.getAttribute("href");
