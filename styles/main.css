@@ -421,7 +421,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .hero__body {
-  max-width: none;
+  max-width: 70ch;
   font-family: var(--font-serif);
   font-size: var(--fs-h5);
   line-height: var(--lh-lg);
