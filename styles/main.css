@@ -384,9 +384,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   gap: var(--site-gutter);
 }
 
-/* name, roles, tagline, then the longer intro, in a 7-column measure from column 4 */
+/* name, roles, tagline, then the longer intro, from column 4 to the right edge */
 .hero__intro {
-  grid-column: 4 / 11;
+  grid-column: 4 / -1;
   display: grid;
   gap: var(--space-3);
 }
@@ -411,7 +411,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__sep { margin-inline: 0.5em; color: var(--ink-40); }
 
 .hero__statement {
-  margin-top: var(--space-5);
+  margin-top: var(--space-2);
   font-family: var(--font-serif);
   font-size: var(--fs-large);
   font-weight: 400;
@@ -421,8 +421,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .hero__body {
-  max-width: 60ch;
-  margin-bottom: var(--space-5);
+  max-width: none;
   font-family: var(--font-serif);
   font-size: var(--fs-h5);
   line-height: var(--lh-lg);
