@@ -384,17 +384,51 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   gap: var(--site-gutter);
 }
 
-/* The original's hero paragraph: serif, "text-large", leading 1, tracking -0.01em,
-   set in a 7-column measure starting at column 4. */
-.hero__statement {
+/* name, roles, tagline, then the longer intro, in a 7-column measure from column 4 */
+.hero__intro {
   grid-column: 4 / 11;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.hero__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: var(--lh-sm);
+  letter-spacing: var(--ls-2);
+}
+
+.hero__roles {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-70);
+}
+.hero__role { white-space: nowrap; }   /* wrap between roles, never inside one */
+.hero__sep { margin-inline: 0.5em; color: var(--ink-40); }
+
+.hero__statement {
+  margin-top: var(--space-5);
   font-family: var(--font-serif);
   font-size: var(--fs-large);
   font-weight: 400;
   line-height: var(--lh-sm);
   letter-spacing: var(--ls-1);
   text-wrap: pretty;
+}
+
+.hero__body {
+  max-width: 60ch;
   margin-bottom: var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h5);
+  line-height: var(--lh-lg);
+  letter-spacing: var(--ls-1);
+  color: var(--ink-70);
+  text-wrap: pretty;
 }
 
 .hero__bottom {
@@ -479,7 +513,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 900px) {
-  .hero__statement { grid-column: 1 / -1; }
+  .hero__intro { grid-column: 1 / -1; }
   .hero__work-wrap,
   .hero__list-wrap { grid-column: 1 / -1; }
   .hero__layout { min-height: 0; }
