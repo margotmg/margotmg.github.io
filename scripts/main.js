@@ -126,13 +126,24 @@ scrollTexts.forEach((el) => {
 if (scrollTexts.length && !reduced) {
   let ticking = false;
 
+  // paragraphs that sit together (same parent) reveal as one sequence:
+  // the first finishes before the next one starts
+  const groups = [];
+  scrollTexts.forEach((el) => {
+    const g = groups.find((x) => x.parent === el.parentElement);
+    if (g) g.els.push(el);
+    else groups.push({ parent: el.parentElement, els: [el] });
+  });
+
   const paint = () => {
     ticking = false;
-    scrollTexts.forEach((el) => {
-      const words = el.querySelectorAll(".word");
+    groups.forEach(({ els }) => {
+      const words = els.flatMap((el) => [...el.querySelectorAll(".word")]);
       if (!words.length) return;
 
-      const rect = el.getBoundingClientRect();
+      const first = els[0].getBoundingClientRect();
+      const last = els[els.length - 1].getBoundingClientRect();
+      const rect = { top: first.top, height: last.bottom - first.top };
       const vh = window.innerHeight;
       // 0 when the block's top reaches 80% of the viewport,
       // 1 by the time its bottom passes 35% — the reveal happens in that band
